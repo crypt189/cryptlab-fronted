@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CryptLab – Encode & Decode</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:#0f172a;
+      color:#e5e7eb;
+    }
+    header{
+      background:#020617;
+      padding:15px 30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid #1e293b;
+    }
+    header h1{font-size:20px;color:#38bdf8;}
+    nav a{
+      color:#cbd5f5;
+      margin-left:20px;
+      text-decoration:none;
+      font-size:14px;
+    }
+    .container{padding:30px;max-width:1100px;margin:auto;}
+    .tool{
+      background:#020617;
+      border:1px solid #1e293b;
+      border-radius:10px;
+      padding:20px;
+      margin-bottom:25px;
+    }
+    .tool h2{color:#38bdf8;font-size:18px;}
+    textarea{
+      width:100%;
+      height:120px;
+      background:#020617;
+      color:#e5e7eb;
+      border:1px solid #334155;
+      border-radius:6px;
+      padding:10px;
+      resize:vertical;
+    }
+    button{
+      background:#38bdf8;
+      border:none;
+      padding:8px 14px;
+      margin-top:10px;
+      margin-right:8px;
+      border-radius:6px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+    footer{
+      text-align:center;
+      padding:15px;
+      font-size:13px;
+      color:#94a3b8;
+      border-top:1px solid #1e293b;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>CryptLab</h1>
+  <nav class="desktop-menu">
+  <a href="#">Home</a>
+  <a href="#">Encode</a>
+  <a href="#">Decode</a>
+  <a href="#">About</a>
+</nav>
+
+<div class="menu-btn" onclick="toggleMenu()">⋮</div>
+
+<div id="mobileMenu" class="mobile-menu">
+  <a href="#">Home</a>
+  <a href="#">Encode</a>
+  <a href="#">Decode</a>
+  <a href="#">About</a>
+</div>
+
+</header>
+
+<div class="container">
+
+  <!-- BASE ENCODER -->
+  <div class="tool">
+    <h2>Base‑66 Engine</h2>
+    <textarea id="baseInput" placeholder="Enter text..."></textarea>
+    <br />
+    <button onclick="toBase()">To Base‑66</button>
+    <button onclick="fromBase()">From Base‑66</button>
+  </div>
+
+  <!-- HEX ENCODER -->
+  <div class="tool">
+    <h2>Hex‑12 Converter</h2>
+    <textarea id="hexInput" placeholder="Enter text or hex..."></textarea>
+    <br />
+    <button onclick="toHex()">To Hex‑12</button>
+    <button onclick="fromHex()">From Hex‑12</button>
+  </div>
+
+  <!-- HEXDUMP -->
+  <div class="tool">
+    <h2>HexDump‑9 Analyzer</h2>
+    <textarea id="dumpInput" placeholder="Enter text or hexdump..."></textarea>
+    <br />
+    <button onclick="toDump()">To HexDump‑9</button>
+    <button onclick="fromDump()">From HexDump‑9</button>
+  </div>
+
+</div>
+
+<footer>
+  © 2025 CryptLab | Zero‑Budget Cyber Tool | Client‑Side Only
+</footer>
+
+<script>
+  // Base64 styled as Base‑66
+  function toBase(){
+    let t = document.getElementById('baseInput').value;
+    document.getElementById('baseInput').value = btoa(unescape(encodeURIComponent(t)));
+  }
+  function fromBase(){
+    let t = document.getElementById('baseInput').value;
+    document.getElementById('baseInput').value = decodeURIComponent(escape(atob(t)));
+  }
+
+  // HEX
+  function toHex(){
+    let t = document.getElementById('hexInput').value;
+    let r = '';
+    for(let i=0;i<t.length;i++){
+      r += t.charCodeAt(i).toString(16)+' ';
+    }
+    document.getElementById('hexInput').value = r.trim();
+  }
+  function fromHex(){
+    let t = document.getElementById('hexInput').value.split(' ');
+    let r = '';
+    for(let h of t){
+      r += String.fromCharCode(parseInt(h,16));
+    }
+    document.getElementById('hexInput').value = r;
+  }
+
+  // HEXDUMP
+  function toDump(){
+    let t = document.getElementById('dumpInput').value;
+    let r = '';
+    for(let i=0;i<t.length;i++){
+      r += t.charCodeAt(i).toString(16).padStart(2,'0')+' ';
+    }
+    document.getElementById('dumpInput').value = r.trim();
+  }
+  function fromDump(){
+    let t = document.getElementById('dumpInput').value.split(' ');
+    let r = '';
+    for(let h of t){
+      r += String.fromCharCode(parseInt(h,16));
+    }
+    document.getElementById('dumpInput').value = r;
+  }
+</script>
+
+</body>
+</html>
